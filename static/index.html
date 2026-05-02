@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soccer Player Market Value Prediction | ML-Powered Valuation</title>
+    <meta name="description" content="Predict the market value of any soccer player using machine learning. Search for a player, view their stats, and get an AI-powered valuation.">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__icon">⚽</div>
+        <h1 class="header__title">Player Market Value Predictor</h1>
+        <p class="header__subtitle">ML-powered valuation engine — search any player, get an instant prediction</p>
+    </header>
+
+    <!-- Search -->
+    <section class="search-section">
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search for a player (e.g. Haaland, Mbappé, Messi)…"
+                autocomplete="off"
+            >
+            <div id="searchSpinner" class="search-spinner"></div>
+        </div>
+        <div id="dropdown" class="dropdown"></div>
+    </section>
+
+    <!-- Loading -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-overlay__spinner"></div>
+        <div class="loading-overlay__text">Fetching player stats from FBref & running prediction…</div>
+    </div>
+
+    <!-- Error -->
+    <div id="errorMessage" class="error-message">
+        <div class="error-message__icon">⚠️</div>
+        <div id="errorText" class="error-message__text"></div>
+    </div>
+
+    <!-- Results -->
+    <div id="results" class="results">
+
+        <!-- Player Card -->
+        <div id="playerCard" class="player-card">
+            <img id="playerPhoto" class="player-card__photo" src="" alt="Player photo">
+            <div class="player-card__info">
+                <h2 id="playerName" class="player-card__name"></h2>
+                <div id="playerMeta" class="player-card__meta"></div>
+            </div>
+        </div>
+
+        <!-- Value Hero -->
+        <div class="value-hero">
+            <div class="value-hero__label">Predicted Market Value</div>
+            <div id="valueAmount" class="value-hero__amount">€0</div>
+            <div class="value-hero__note">Based on XGBoost model (R² = 0.83) trained on 2,000 player profiles</div>
+        </div>
+
+        <!-- Dashboard: Radar + Stats -->
+        <div class="dashboard">
+            <!-- Radar Chart -->
+            <div class="chart-card">
+                <div class="chart-card__title">📊 Performance Radar</div>
+                <canvas id="radarChart"></canvas>
+            </div>
+
+            <!-- Stats Breakdown -->
+            <div class="stats-card">
+                <div class="stats-card__title">📈 Season Statistics</div>
+                <div id="statsGrid" class="stats-grid"></div>
+            </div>
+        </div>
+
+        <!-- Overrides Panel -->
+        <div id="overridesPanel" class="overrides">
+            <div class="overrides__header" onclick="toggleOverrides()">
+                <div class="overrides__title">⚙️ Adjust Stats (What-If Analysis)</div>
+                <span class="overrides__chevron">▼</span>
+            </div>
+            <div class="overrides__body">
+                <div class="overrides__grid" id="overridesGrid"></div>
+                <div class="overrides__actions">
+                    <button class="btn btn--primary" id="recalcBtn" onclick="recalculate()">
+                        Recalculate Value
+                    </button>
+                    <span id="valueDelta" class="overrides__delta"></span>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /results -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Data sourced from <a href="https://fbref.com" target="_blank">FBref</a> · Model: XGBoost · R² = 0.83</p>
+        <div class="footer__badges">
+            <span class="footer__badge">Python</span>
+            <span class="footer__badge">Scikit-Learn</span>
+            <span class="footer__badge">XGBoost</span>
+            <span class="footer__badge">Flask</span>
+        </div>
+    </footer>
+
+</div><!-- /container -->
+
+<script src="/static/app.js"></script>
+</body>
+</html>
