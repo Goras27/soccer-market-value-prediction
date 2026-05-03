@@ -79,8 +79,9 @@ def api_predict():
         return jsonify({"error": "player_id and slug are required"}), 400
 
     try:
-        # Scrape player stats from FBref
-        scraped = scrape_player_stats(player_id, slug)
+        # Fetch player stats from ESPN
+        league_hint = request.args.get("league_slug", "").strip()
+        scraped = scrape_player_stats(player_id, slug, league_hint=league_hint)
         if "error" in scraped:
             return jsonify({"error": scraped["error"]}), 500
 
@@ -168,5 +169,5 @@ def api_predict():
 if __name__ == "__main__":
     print("\n  ⚽ Soccer Player Market Value Prediction")
     print("  ────────────────────────────────────────")
-    print("  Open http://localhost:5000 in your browser\n")
-    app.run(debug=True, port=5000)
+    print("  Open http://localhost:5050 in your browser\n")
+    app.run(debug=True, port=5050)

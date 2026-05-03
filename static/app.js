@@ -10,6 +10,7 @@ let radarChart = null;        // Chart.js instance
 let searchTimeout = null;     // debounce timer
 let currentPlayerId = null;
 let currentSlug = null;
+let currentLeagueSlug = null;
 
 // ── DOM refs ──────────────────────────────────────────
 const searchInput     = document.getElementById('searchInput');
@@ -75,7 +76,7 @@ function renderDropdown(players) {
     }
 
     dropdown.innerHTML = players.map(p => `
-        <div class="dropdown-item" onclick="selectPlayer('${p.id}', '${p.slug}', '${escapeHtml(p.name)}')">
+        <div class="dropdown-item" onclick="selectPlayer('${p.id}', '${p.slug}', '${escapeHtml(p.name)}', '${p.league_slug || ''}')">
             <span class="dropdown-item__icon">⚽</span>
             <div>
                 <div class="dropdown-item__name">${escapeHtml(p.name)}</div>
@@ -90,18 +91,21 @@ function renderDropdown(players) {
 
 // ── Select & Predict ──────────────────────────────────
 
-async function selectPlayer(playerId, slug, name) {
+async function selectPlayer(playerId, slug, name, leagueSlug) {
     dropdown.classList.remove('active');
     searchInput.value = name;
     currentPlayerId = playerId;
     currentSlug = slug;
+    currentLeagueSlug = leagueSlug || '';
 
     showLoading();
     hideError();
     hideResults();
 
     try {
-        const resp = await fetch(`/api/predict?player_id=${playerId}&slug=${slug}`);
+        let url = `/api/predict?player_id=${playerId}&slug=${slug}`;
+        if (currentLeagueSlug) url += `&league_slug=${currentLeagueSlug}`;
+        const resp = await fetch(url);
         const data = await resp.json();
 
         if (data.error) {
@@ -335,6 +339,7 @@ async function recalculate() {
         player_id: currentPlayerId,
         slug: currentSlug,
     });
+    if (currentLeagueSlug) params.set('league_slug', currentLeagueSlug);
 
     OVERRIDE_FIELDS.forEach(f => {
         const input = document.getElementById(`ovr_${f.key}`);

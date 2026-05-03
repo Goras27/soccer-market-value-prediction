@@ -96,9 +96,28 @@ soccer-market-value-prediction/
 - Gradient Boosting
 - XGBoost (GridSearchCV tuned)
 
+## Web App
+
+The project includes an interactive web dashboard:
+
+```bash
+# Start the web server (after training)
+python app.py
+
+# Open http://localhost:5000 in your browser
+```
+
+Search for any player → ESPN data is fetched automatically → model predicts market value → interactive radar chart and stats dashboard.
+
+Features:
+- **Live player search** via ESPN's public API
+- **Radar chart** showing performance profile (Goals/90, Assists/90, etc.)
+- **Stats grid** with 12 key metrics and visual bars
+- **What-If Analysis** — edit any stat and recalculate the prediction
+
 ## Tech Stack
 
-Python · Scikit-Learn · XGBoost · Pandas · NumPy · Matplotlib · Seaborn
+Python · Scikit-Learn · XGBoost · Pandas · NumPy · Matplotlib · Seaborn · Flask · Chart.js · ESPN API
 
 ## Author
 
